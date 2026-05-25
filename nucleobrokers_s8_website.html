@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NucleoBrokers — Section 8 Intelligence Platform</title>
+<meta name="description" content="The only MLS that finds Section 8 properties with government-guaranteed cash flow. HUD data verified. Benford fraud detection. 9,581 properties indexed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0A1628;
+  --navy2:#0d1e36;
+  --blue:#1E6FD9;
+  --blue-light:#EBF3FD;
+  --blue-mid:#DBEAFE;
+  --green:#16A34A;
+  --green-light:#F0FDF4;
+  --green-mid:#DCFCE7;
+  --gold:#C9A84C;
+  --gray:#6B7280;
+  --gray-light:#F9FAFB;
+  --gray-border:#E5E7EB;
+  --white:#FFFFFF;
+  --text:#111827;
+  --text2:#374151;
+  --text3:#6B7280;
+  --mono:'Space Mono',monospace;
+  --sans:'Inter',sans-serif;
+  --title:'Montserrat',sans-serif;
+}
+body{background:var(--white);color:var(--text);font-family:var(--sans);line-height:1.6}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--gray-border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px
+}
+.logo{display:flex;align-items:center;gap:0.5rem}
+.logo-mark{
+  width:36px;height:36px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:8px
+}
+.logo-mark svg{width:20px;height:20px;fill:var(--white)}
+.logo-text{font-family:var(--title);font-weight:700;font-size:1.1rem;color:var(--navy)}
+.logo-text span{color:var(--blue)}
+.logo-badge{
+  font-size:0.65rem;font-family:var(--mono);
+  background:var(--green-mid);color:var(--green);
+  padding:0.2rem 0.5rem;border-radius:4px;
+  border:1px solid rgba(22,163,74,0.3);margin-left:0.5rem
+}
+.nav-links{display:flex;align-items:center;gap:0.25rem;list-style:none}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:0.875rem;
+  padding:0.5rem 0.75rem;border-radius:6px;transition:all 0.15s;font-weight:500
+}
+.nav-links a:hover{background:var(--gray-light);color:var(--navy)}
+.nav-links a.active{color:var(--blue);background:var(--blue-light)}
+.nav-right{display:flex;align-items:center;gap:0.75rem}
+.btn-outline{
+  font-size:0.875rem;padding:0.5rem 1rem;border:1.5px solid var(--gray-border);
+  border-radius:8px;color:var(--text2);background:transparent;cursor:pointer;
+  font-family:var(--sans);font-weight:500;transition:all 0.15s
+}
+.btn-outline:hover{border-color:var(--navy);color:var(--navy)}
+.btn-nav-cta{
+  font-size:0.875rem;padding:0.5rem 1.25rem;border:none;
+  border-radius:8px;color:var(--white);background:var(--blue);cursor:pointer;
+  font-family:var(--sans);font-weight:600;transition:all 0.15s
+}
+.btn-nav-cta:hover{background:#1558B0;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#F8FAFF 0%,var(--white) 40%,var(--green-light) 100%);
+  padding:5rem 2rem 4rem;
+  position:relative;overflow:hidden
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(30,111,217,0.06) 0%,transparent 70%);
+  pointer-events:none
+}
+.hero::after{
+  content:'';position:absolute;bottom:-50px;left:10%;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(22,163,74,0.05) 0%,transparent 70%);
+  pointer-events:none
+}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--green-mid);border:1px solid rgba(22,163,74,0.3);
+  border-radius:100px;padding:0.35rem 1rem;margin-bottom:1.5rem
+}
+.hero-badge .dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-badge span{font-size:0.75rem;font-weight:600;color:var(--green);letter-spacing:0.05em}
+.hero h1{
+  font-family:var(--title);font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:800;line-height:1.15;color:var(--navy);margin-bottom:1.25rem
+}
+.hero h1 em{color:var(--blue);font-style:normal}
+.hero h1 strong{color:var(--green);font-style:normal}
+.hero-sub{font-size:1.05rem;color:var(--text2);line-height:1.7;margin-bottom:2rem;max-width:500px}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{
+  font-size:0.95rem;padding:0.75rem 1.75rem;border:none;
+  border-radius:10px;color:var(--white);background:var(--blue);cursor:pointer;
+  font-family:var(--title);font-weight:700;transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem
+}
+.btn-primary:hover{background:#1558B0;transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,111,217,0.3)}
+.btn-green{background:var(--green)}
+.btn-green:hover{background:#15803D;box-shadow:0 8px 20px rgba(22,163,74,0.3)}
+.btn-secondary-hero{
+  font-size:0.95rem;padding:0.75rem 1.75rem;
+  border:2px solid var(--navy);border-radius:10px;
+  color:var(--navy);background:transparent;cursor:pointer;
+  font-family:var(--title);font-weight:700;transition:all 0.2s
+}
+.btn-secondary-hero:hover{background:var(--navy);color:var(--white)}
+.hero-trust{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.trust-item{
+  display:flex;align-items:center;gap:0.35rem;
+  font-size:0.8rem;color:var(--text3)
+}
+.trust-check{
+  width:18px;height:18px;background:var(--green-mid);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.trust-check svg{width:10px;height:10px;stroke:var(--green);fill:none;stroke-width:2.5}
+
+/* HERO VISUAL */
+.hero-visual{position:relative}
+.hero-card-main{
+  background:var(--white);border-radius:16px;
+  border:1px solid var(--gray-border);
+  box-shadow:0 20px 60px rgba(10,22,40,0.1);
+  overflow:hidden
+}
+.hcard-header{
+  background:var(--navy);padding:1rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.hcard-title{font-size:0.8rem;color:rgba(255,255,255,0.7);font-family:var(--mono)}
+.hcard-score{
+  font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--white)
+}
+.hcard-grade{
+  font-size:0.7rem;font-family:var(--mono);
+  background:rgba(22,163,74,0.2);color:#4ADE80;
+  padding:0.2rem 0.5rem;border-radius:4px;margin-left:0.5rem
+}
+.hcard-body{padding:1.25rem}
+.hcard-address{font-weight:600;font-size:0.95rem;color:var(--navy);margin-bottom:0.25rem}
+.hcard-city{font-size:0.8rem;color:var(--text3);margin-bottom:1rem}
+.hcard-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.metric-box{background:var(--gray-light);border-radius:8px;padding:0.75rem}
+.metric-box label{font-size:0.65rem;color:var(--text3);font-family:var(--mono);letter-spacing:0.05em;display:block;margin-bottom:0.25rem}
+.metric-box .val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--navy)}
+.metric-box .val.green{color:var(--green)}
+.hcard-footer{
+  border-top:1px solid var(--gray-border);
+  padding:0.75rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.benford-badge{
+  font-size:0.7rem;font-family:var(--mono);
+  display:flex;align-items:center;gap:0.35rem
+}
+.benford-dot{width:8px;height:8px;background:var(--green);border-radius:50%}
+.hqs-badge{
+  font-size:0.7rem;font-family:var(--mono);color:var(--green);
+  background:var(--green-mid);padding:0.2rem 0.6rem;border-radius:4px
+}
+.floating-badge{
+  position:absolute;top:-16px;right:-16px;
+  background:var(--white);border:1px solid var(--gray-border);
+  border-radius:12px;padding:0.75rem 1rem;
+  box-shadow:0 8px 24px rgba(0,0,0,0.1);
+  font-size:0.8rem
+}
+.floating-badge .num{
+  font-family:var(--mono);font-size:1.5rem;font-weight:700;
+  color:var(--blue);display:block;line-height:1
+}
+.floating-badge .lbl{color:var(--text3);font-size:0.7rem}
+.floating-badge2{
+  position:absolute;bottom:-16px;left:-16px;
+  background:var(--green);border-radius:12px;padding:0.75rem 1rem;
+  box-shadow:0 8px 24px rgba(22,163,74,0.3);
+  font-size:0.8rem;color:var(--white)
+}
+.floating-badge2 .num{
+  font-family:var(--mono);font-size:1.5rem;font-weight:700;
+  display:block;line-height:1
+}
+.floating-badge2 .lbl{font-size:0.7rem;opacity:0.85}
+
+/* ── STATS BAR ── */
+.stats-bar{
+  background:var(--navy);padding:2rem;
+  display:grid;grid-template-columns:repeat(4,1fr)
+}
+.stat-item{
+  text-align:center;border-right:1px solid rgba(255,255,255,0.08);
+  padding:0 1.5rem
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:var(--mono);font-size:2rem;font-weight:700;
+  color:var(--white);display:block;margin-bottom:0.25rem
+}
+.stat-num em{color:#60B4FF;font-style:normal}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.5);letter-spacing:0.08em}
+.stat-live{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-size:0.7rem;color:#4ADE80;margin-top:0.25rem
+}
+.live-dot{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pulse 2s infinite}
+
+/* ── CONTAINER ── */
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+.section{padding:5rem 0}
+.section-label{
+  font-size:0.75rem;font-weight:600;color:var(--blue);
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem
+}
+.section-title{
+  font-family:var(--title);font-size:clamp(1.75rem,3vw,2.5rem);
+  font-weight:800;color:var(--navy);margin-bottom:1rem;line-height:1.2
+}
+.section-sub{font-size:1rem;color:var(--text2);max-width:520px;line-height:1.7;margin-bottom:3rem}
+
+/* ── FEATURES ── */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feature-card{
+  background:var(--white);border:1px solid var(--gray-border);
+  border-radius:16px;padding:1.75rem;transition:all 0.2s;cursor:default
+}
+.feature-card:hover{border-color:var(--blue);box-shadow:0 8px 32px rgba(30,111,217,0.08);transform:translateY(-2px)}
+.feature-icon{
+  width:48px;height:48px;background:var(--blue-light);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem
+}
+.feature-icon svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.75}
+.feature-icon.green-icon{background:var(--green-mid)}
+.feature-icon.green-icon svg{stroke:var(--green)}
+.feature-card h3{font-family:var(--title);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.6rem}
+.feature-card p{font-size:0.875rem;color:var(--text2);line-height:1.7}
+
+/* ── OPPORTUNITIES ── */
+.opp-section{background:var(--green-light);padding:5rem 0}
+.opp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.opp-card{
+  background:var(--white);border:1px solid var(--gray-border);
+  border-radius:16px;padding:1.5rem;transition:all 0.2s;
+  position:relative;overflow:hidden
+}
+.opp-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--green));opacity:0;
+  transition:opacity 0.2s
+}
+.opp-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.08);transform:translateY(-3px)}
+.opp-card:hover::after{opacity:1}
+.opp-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.grade-badge{
+  font-family:var(--mono);font-size:0.65rem;font-weight:700;
+  padding:0.25rem 0.6rem;border-radius:6px;letter-spacing:0.08em
+}
+.grade-a-plus{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}
+.grade-a{background:#DBEAFE;color:#1D4ED8;border:1px solid #BFDBFE}
+.grade-b{background:#FEF9C3;color:#854D0E;border:1px solid #FEF08A}
+.score-circle{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--navy);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--white)
+}
+.opp-address{font-weight:700;font-size:0.95rem;color:var(--navy);margin-bottom:0.2rem;font-family:var(--title)}
+.opp-city{font-size:0.8rem;color:var(--text3);margin-bottom:1.25rem}
+.opp-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+.opp-m{background:var(--gray-light);border-radius:8px;padding:0.6rem 0.75rem}
+.opp-m label{font-size:0.65rem;color:var(--text3);display:block;margin-bottom:0.2rem;font-family:var(--mono);letter-spacing:0.04em}
+.opp-m .val{font-family:var(--mono);font-size:0.875rem;font-weight:700;color:var(--navy)}
+.opp-m .val.g{color:var(--green)}
+.opp-footer{
+  margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--gray-border);
+  display:flex;align-items:center;justify-content:space-between
+}
+.benford-ok{font-size:0.7rem;color:var(--green);font-family:var(--mono);display:flex;align-items:center;gap:0.35rem}
+.benford-warn{font-size:0.7rem;color:#D97706;font-family:var(--mono);display:flex;align-items:center;gap:0.35rem}
+.hqs-ok{font-size:0.7rem;color:var(--green);background:var(--green-mid);padding:0.2rem 0.5rem;border-radius:4px;font-family:var(--mono)}
+
+/* ── HOW IT WORKS ── */
+.steps-section{background:var(--gray-light);padding:5rem 0}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;position:relative}
+.steps-grid::before{
+  content:'';position:absolute;top:2rem;left:calc(12.5% + 1rem);right:calc(12.5% + 1rem);
+  height:2px;background:linear-gradient(90deg,var(--blue),var(--green));
+  z-index:0
+}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{
+  width:4rem;height:4rem;border-radius:50%;
+  background:var(--white);border:2px solid var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.25rem;font-family:var(--mono);font-weight:700;
+  font-size:1.1rem;color:var(--blue);
+  box-shadow:0 4px 12px rgba(30,111,217,0.15)
+}
+.step h4{font-family:var(--title);font-weight:700;font-size:0.95rem;color:var(--navy);margin-bottom:0.5rem}
+.step p{font-size:0.825rem;color:var(--text2);line-height:1.6}
+
+/* ── STATES ── */
+.states-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:2rem}
+.state-card{
+  background:var(--white);border:1px solid var(--gray-border);
+  border-radius:12px;padding:1.25rem 1rem;text-align:center;
+  transition:all 0.2s
+}
+.state-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(30,111,217,0.08)}
+.state-flag{font-size:2rem;margin-bottom:0.5rem}
+.state-abbr{font-family:var(--mono);font-size:1.25rem;font-weight:700;color:var(--navy);display:block;margin-bottom:0.25rem}
+.state-name{font-size:0.75rem;color:var(--text3);margin-bottom:1rem}
+.state-fmr label{font-size:0.65rem;color:var(--text3);display:block;margin-bottom:0.2rem;letter-spacing:0.04em}
+.state-fmr .val{font-family:var(--mono);font-size:0.95rem;font-weight:700;color:var(--green)}
+
+/* ── PRICING ── */
+.pricing-section{padding:5rem 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.price-card{
+  border:1px solid var(--gray-border);border-radius:20px;
+  padding:2rem;background:var(--white);transition:all 0.2s
+}
+.price-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.08)}
+.price-card.featured{
+  border:2px solid var(--blue);background:var(--navy);
+  box-shadow:0 20px 60px rgba(10,22,40,0.2)
+}
+.featured-badge{
+  font-family:var(--mono);font-size:0.65rem;letter-spacing:0.12em;
+  background:var(--blue);color:var(--white);
+  padding:0.3rem 0.85rem;border-radius:100px;
+  display:inline-block;margin-bottom:1.25rem;font-weight:700
+}
+.price-tier{font-family:var(--mono);font-size:0.75rem;letter-spacing:0.1em;color:var(--text3);margin-bottom:0.75rem}
+.price-card.featured .price-tier{color:rgba(255,255,255,0.5)}
+.price-amount{display:flex;align-items:baseline;gap:0.25rem;margin-bottom:0.5rem}
+.price-amount .dollar{font-size:1.25rem;font-weight:600;color:var(--text2);font-family:var(--mono)}
+.price-amount .num{font-family:var(--mono);font-size:3rem;font-weight:700;color:var(--navy);line-height:1}
+.price-amount .per{font-size:0.875rem;color:var(--text3)}
+.price-card.featured .price-amount .dollar,
+.price-card.featured .price-amount .num,
+.price-card.featured .price-amount .per{color:var(--white)}
+.price-desc{font-size:0.875rem;color:var(--text2);margin-bottom:1.75rem;line-height:1.6}
+.price-card.featured .price-desc{color:rgba(255,255,255,0.65)}
+.price-divider{height:1px;background:var(--gray-border);margin-bottom:1.5rem}
+.price-card.featured .price-divider{background:rgba(255,255,255,0.1)}
+.price-features{list-style:none;margin-bottom:2rem}
+.price-features li{
+  font-size:0.875rem;color:var(--text2);
+  padding:0.5rem 0;display:flex;align-items:flex-start;gap:0.5rem
+}
+.price-card.featured .price-features li{color:rgba(255,255,255,0.8)}
+.price-check{
+  width:18px;height:18px;border-radius:50%;background:var(--green-mid);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px
+}
+.price-check svg{width:10px;height:10px;stroke:var(--green);fill:none;stroke-width:2.5}
+.price-card.featured .price-check{background:rgba(22,163,74,0.25)}
+.price-btn-primary{
+  width:100%;font-family:var(--title);font-size:0.9rem;font-weight:700;
+  padding:0.85rem;border-radius:10px;border:none;
+  background:var(--blue);color:var(--white);cursor:pointer;transition:all 0.2s
+}
+.price-btn-primary:hover{background:#1558B0}
+.price-btn-outline{
+  width:100%;font-family:var(--title);font-size:0.9rem;font-weight:700;
+  padding:0.85rem;border-radius:10px;
+  border:2px solid var(--gray-border);
+  color:var(--navy);background:transparent;cursor:pointer;transition:all 0.2s
+}
+.price-btn-outline:hover{border-color:var(--navy)}
+
+/* ── LATAM SECTION ── */
+.latam-section{background:var(--blue-light);padding:5rem 0}
+.latam-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.latam-text .section-title{max-width:400px}
+.tier-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.tier-card{
+  background:var(--white);border:1px solid var(--gray-border);
+  border-radius:12px;padding:1.25rem
+}
+.tier-name{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.1em;color:var(--text3);margin-bottom:0.5rem}
+.tier-price{font-family:var(--mono);font-size:1.25rem;font-weight:700;color:var(--navy);margin-bottom:0.25rem}
+.tier-desc{font-size:0.8rem;color:var(--text2)}
+.country-flags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.5rem}
+.country-chip{
+  display:flex;align-items:center;gap:0.4rem;
+  background:var(--white);border:1px solid var(--gray-border);
+  border-radius:100px;padding:0.35rem 0.75rem;font-size:0.8rem;color:var(--text2)
+}
+
+/* ── CTA ── */
+.cta-section{
+  background:var(--navy);padding:6rem 0;text-align:center
+}
+.cta-section .section-label{color:rgba(255,255,255,0.5)}
+.cta-section h2{
+  font-family:var(--title);font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;color:var(--white);margin-bottom:1rem
+}
+.cta-section h2 em{color:#60B4FF;font-style:normal}
+.cta-section p{color:rgba(255,255,255,0.65);margin-bottom:2.5rem;font-size:1rem}
+.cta-form{display:flex;gap:0;max-width:440px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+.cta-input{
+  flex:1;padding:0.85rem 1.25rem;background:rgba(255,255,255,0.08);
+  border:none;color:var(--white);font-family:var(--sans);font-size:0.9rem;
+  outline:none
+}
+.cta-input::placeholder{color:rgba(255,255,255,0.4)}
+.cta-btn{
+  font-family:var(--title);font-size:0.85rem;font-weight:700;
+  padding:0.85rem 1.5rem;background:var(--blue);color:var(--white);
+  border:none;cursor:pointer;white-space:nowrap;transition:background 0.2s
+}
+.cta-btn:hover{background:#1558B0}
+.cta-legal{font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:1rem}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy2);padding:3rem 0 2rem;
+  border-top:1px solid rgba(255,255,255,0.08)
+}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo-text{color:var(--white);font-size:1.25rem}
+.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.45);margin-top:0.75rem;line-height:1.6;max-width:280px}
+.footer-col h4{font-family:var(--title);font-weight:700;font-size:0.85rem;color:rgba(255,255,255,0.6);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:0.6rem}
+.footer-col ul li a{font-size:0.85rem;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.15s}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+.footer-legal-badges{display:flex;gap:0.75rem}
+.legal-badge{
+  font-size:0.7rem;font-family:var(--mono);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:100px;padding:0.25rem 0.65rem;
+  color:rgba(255,255,255,0.35)
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{display:none}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .features-grid{grid-template-columns:1fr}
+  .opp-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid::before{display:none}
+  .states-grid{grid-template-columns:repeat(3,1fr)}
+  .pricing-grid{grid-template-columns:1fr}
+  .latam-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z"/></svg>
+    </div>
+    <span class="logo-text">Nucleo<span>Brokers</span></span>
+    <span class="logo-badge">S8 INTEL</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">S8 Scout</a></li>
+    <li><a href="#">Land Finder</a></li>
+    <li><a href="#">HUD Data</a></li>
+    <li><a href="#">LATAM Brokers</a></li>
+    <li><a href="#">Pricing</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-outline">Login</button>
+    <button class="btn-nav-cta">Get Access →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>LIVE · 9,581 properties indexed</span>
+      </div>
+      <h1>Find Section 8 properties with <em>government-guaranteed</em> <strong>cash flow</strong></h1>
+      <p class="hero-sub">The only real estate intelligence platform that combines live HUD data, Benford fraud detection, and AI-powered ROI scoring — so you know every deal is clean before you make an offer.</p>
+      <div class="hero-actions">
+        <button class="btn-primary btn-green">View Live Opportunities →</button>
+        <button class="btn-secondary-hero">Calculate ROI Free</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div class="trust-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Fair Housing Act compliant
+        </div>
+        <div class="trust-item">
+          <div class="trust-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          HUD data verified
+        </div>
+        <div class="trust-item">
+          <div class="trust-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          Benford fraud detection
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual card -->
+    <div class="hero-visual">
+      <div style="position:relative;padding:1.5rem">
+        <div class="floating-badge">
+          <span class="num">$4,820</span>
+          <span class="lbl">MAX FMR 3BR · BROWARD FL</span>
+        </div>
+        <div class="hero-card-main">
+          <div class="hcard-header">
+            <span class="hcard-title">// NUCLEOSCOUT S8 · LIVE OPPORTUNITY</span>
+            <div style="display:flex;align-items:center">
+              <span class="hcard-score">91</span>
+              <span class="hcard-grade">A+</span>
+            </div>
+          </div>
+          <div class="hcard-body">
+            <div class="hcard-address">1423 Bermuda Ave</div>
+            <div class="hcard-city">Kissimmee, FL 34741 · Osceola County</div>
+            <div class="hcard-metrics">
+              <div class="metric-box">
+                <label>LISTING PRICE</label>
+                <div class="val">$189,000</div>
+              </div>
+              <div class="metric-box">
+                <label>HAP MONTHLY</label>
+                <div class="val green">$2,100</div>
+              </div>
+              <div class="metric-box">
+                <label>CAP RATE</label>
+                <div class="val green">7.2%</div>
+              </div>
+              <div class="metric-box">
+                <label>BREAK-EVEN</label>
+                <div class="val">34 mo</div>
+              </div>
+            </div>
+          </div>
+          <div class="hcard-footer">
+            <div class="benford-badge">
+              <div class="benford-dot"></div>
+              Benford: CLEAN (MAD 0.003)
+            </div>
+            <div class="hqs-ok">HQS ELIGIBLE</div>
+          </div>
+        </div>
+        <div class="floating-badge2">
+          <span class="num">14,123</span>
+          <span class="lbl">SCORES CALCULATED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num"><em>9,581</em></span>
+    <div class="stat-label">PROPERTIES INDEXED</div>
+    <div class="stat-live"><span class="live-dot"></span> updating live</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1,391</span>
+    <div class="stat-label">ZIP CODES · HUD DATA</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">6</span>
+    <div class="stat-label">STATES · PHASE 1</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">$4,820</span>
+    <div class="stat-label">HIGHEST FMR 3BR/MO</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">// PLATFORM CAPABILITIES</div>
+    <h2 class="section-title">Everything you need to invest in Section 8</h2>
+    <p class="section-sub">From raw HUD data to actionable investment decisions — scored, verified, and delivered before anyone else.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>Live Property Scanner</h3>
+        <p>10+ portals scanned daily — Zillow, Redfin, HUDHomeStore, HomePath, Auction.com. Every listing cross-referenced with HUD Fair Market Rents for your target ZIP codes across 6 states.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        </div>
+        <h3>Benford Fraud Detection</h3>
+        <p>Every listing price analyzed with Benford-Newcomb statistical tests. Properties with manipulated pricing are flagged before you waste time or money on due diligence.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>AI ROI Score 0–100</h3>
+        <p>Our algorithm combines HAP payment, cap rate, cash-on-cash return, HQS compliance, flood zone, and market vacancy into a single actionable investment score.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Land Opportunity Engine</h3>
+        <p>Identify buildable parcels in ZIP codes with active Section 8 waiting lists and unexercised HUD budget. Know exactly where to develop before the market catches on.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Demand Gap Analysis</h3>
+        <p>See where vouchers exceed available supply. Our gap map reveals the highest-urgency ZIP codes where PHAs have waiting lists open and no inventory to place families.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Flip Analysis Engine</h3>
+        <p>For every property: estimated renovation cost to reach HQS compliance, projected ARV after certification, and flip ROI. Know if it's a buy-and-hold or a flip before you offer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section class="opp-section">
+  <div class="container">
+    <div class="section-label">// LIVE OPPORTUNITIES · UPDATED 00:40 UTC</div>
+    <h2 class="section-title">Top scored properties right now</h2>
+    <p class="section-sub">The government pays on the 1st of every month. Guaranteed. These are the best current opportunities by ROI score.</p>
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="opp-top">
+          <span class="grade-badge grade-a-plus">GRADE A+</span>
+          <div class="score-circle">91</div>
+        </div>
+        <div class="opp-address">1423 Bermuda Ave</div>
+        <div class="opp-city">Kissimmee, FL 34741</div>
+        <div class="opp-metrics">
+          <div class="opp-m"><label>LISTING PRICE</label><div class="val">$189,000</div></div>
+          <div class="opp-m"><label>HAP MONTHLY</label><div class="val g">$2,100</div></div>
+          <div class="opp-m"><label>CAP RATE</label><div class="val g">7.2%</div></div>
+          <div class="opp-m"><label>CASH-ON-CASH</label><div class="val g">9.1%</div></div>
+        </div>
+        <div class="opp-footer">
+          <div class="benford-ok">✓ Benford clean</div>
+          <div class="hqs-ok">HQS ELIGIBLE</div>
+        </div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-top">
+          <span class="grade-badge grade-a">GRADE A</span>
+          <div class="score-circle">84</div>
+        </div>
+        <div class="opp-address">5821 Bexar St</div>
+        <div class="opp-city">Dallas, TX 75215</div>
+        <div class="opp-metrics">
+          <div class="opp-m"><label>LISTING PRICE</label><div class="val">$145,000</div></div>
+          <div class="opp-m"><label>HAP MONTHLY</label><div class="val g">$1,810</div></div>
+          <div class="opp-m"><label>CAP RATE</label><div class="val g">8.1%</div></div>
+          <div class="opp-m"><label>CASH-ON-CASH</label><div class="val g">10.3%</div></div>
+        </div>
+        <div class="opp-footer">
+          <div class="benford-ok">✓ Benford clean</div>
+          <div class="hqs-ok">HQS ELIGIBLE</div>
+        </div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-top">
+          <span class="grade-badge grade-a">GRADE A</span>
+          <div class="score-circle">79</div>
+        </div>
+        <div class="opp-address">2210 Peachtree Rd NW</div>
+        <div class="opp-city">Atlanta, GA 30309</div>
+        <div class="opp-metrics">
+          <div class="opp-m"><label>LISTING PRICE</label><div class="val">$168,000</div></div>
+          <div class="opp-m"><label>HAP MONTHLY</label><div class="val g">$1,940</div></div>
+          <div class="opp-m"><label>CAP RATE</label><div class="val g">7.8%</div></div>
+          <div class="opp-m"><label>CASH-ON-CASH</label><div class="val g">9.7%</div></div>
+        </div>
+        <div class="opp-footer">
+          <div class="benford-ok">✓ Benford clean</div>
+          <div class="hqs-ok">HQS ELIGIBLE</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="btn-primary">View All Opportunities →</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section">
+  <div class="container">
+    <div class="section-label">// HOW IT WORKS</div>
+    <h2 class="section-title">From scan to closing in 4 steps</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>We scan everything</h4>
+        <p>10+ portals scraped daily. Every listing cross-checked with real HUD FMR data for your target ZIP codes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>AI scores every deal</h4>
+        <p>Benford integrity test + ROI algorithm + HQS compliance check. Only clean, viable properties reach your feed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>You get instant alerts</h4>
+        <p>Score ≥70 in your target state? Telegram alert within minutes. First-mover advantage on every deal.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Close with confidence</h4>
+        <p>HAP contract templates, PHA contacts, HQS checklist, and flip ROI analysis — your complete closing package.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATES -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">// PHASE 1 COVERAGE</div>
+    <h2 class="section-title">6 states. Real HUD data. Live now.</h2>
+    <p class="section-sub">All Fair Market Rents sourced directly from HUD PD&R — updated annually, verified daily.</p>
+    <div class="states-grid">
+      <div class="state-card">
+        <div class="state-flag">🏖️</div>
+        <span class="state-abbr">FL</span>
+        <div class="state-name">Florida</div>
+        <div class="state-fmr"><label>FMR 3BR MAX</label><div class="val">$4,820</div></div>
+      </div>
+      <div class="state-card">
+        <div class="state-flag">⭐</div>
+        <span class="state-abbr">TX</span>
+        <div class="state-name">Texas</div>
+        <div class="state-fmr"><label>FMR 3BR MAX</label><div class="val">$2,510</div></div>
+      </div>
+      <div class="state-card">
+        <div class="state-flag">🍑</div>
+        <span class="state-abbr">GA</span>
+        <div class="state-name">Georgia</div>
+        <div class="state-fmr"><label>FMR 3BR MAX</label><div class="val">$2,200</div></div>
+      </div>
+      <div class="state-card">
+        <div class="state-flag">🌽</div>
+        <span class="state-abbr">OH</span>
+        <div class="state-name">Ohio</div>
+        <div class="state-fmr"><label>FMR 3BR MAX</label><div class="val">$1,800</div></div>
+      </div>
+      <div class="state-card">
+        <div class="state-flag">🌲</div>
+        <span class="state-abbr">NC</span>
+        <div class="state-name">N. Carolina</div>
+        <div class="state-fmr"><label>FMR 3BR MAX</label><div class="val">$2,000</div></div>
+      </div>
+      <div class="state-card">
+        <div class="state-flag">🏎️</div>
+        <span class="state-abbr">IN</span>
+        <div class="state-name">Indiana</div>
+        <div class="state-fmr"><label>FMR 3BR MAX</label><div class="val">$1,500</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" style="background:var(--gray-light)">
+  <div class="container">
+    <div class="section-label">// PRICING</div>
+    <h2 class="section-title">Start free. Scale when you're ready.</h2>
+    <p class="section-sub">No credit card required to start. Access real HUD data and live property scores from day one.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">FREE TIER</div>
+        <div class="price-amount">
+          <span class="dollar">$</span><span class="num">0</span><span class="per">/month</span>
+        </div>
+        <div class="price-desc">Explore the platform and discover what Section 8 intelligence looks like in practice.</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>5 opportunities per state / month</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Basic ROI score</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>HUD FMR lookup by ZIP</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>1 state coverage</li>
+        </ul>
+        <button class="price-btn-outline">Start Free →</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="featured-badge">MOST POPULAR</div>
+        <div class="price-tier">PRO BROKER</div>
+        <div class="price-amount">
+          <span class="dollar">$</span><span class="num">99</span><span class="per">/month</span>
+        </div>
+        <div class="price-desc">Everything a serious Section 8 investor needs to find and close deals with confidence.</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Unlimited opportunities · 6 states</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Full Benford fraud analysis</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Telegram alerts · Score ≥70</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Flip ROI + HQS checklist</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Land opportunity scanner</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>PHA contacts + HAP templates</li>
+        </ul>
+        <button class="price-btn-primary">Get Pro Access →</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">INSTITUTIONAL</div>
+        <div class="price-amount">
+          <span class="dollar">$</span><span class="num">499</span><span class="per">/month</span>
+        </div>
+        <div class="price-desc">Full API access and white-label solutions for funds, family offices, and REITs.</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Full REST API access</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Raw data export · All states</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Custom scoring parameters</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Weekly demand gap reports</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>White-label ready</li>
+          <li><div class="price-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>Dedicated account support</li>
+        </ul>
+        <button class="price-btn-outline">Contact Sales →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATAM BROKERS -->
+<section class="latam-section">
+  <div class="container">
+    <div class="latam-grid">
+      <div class="latam-text">
+        <div class="section-label">// FOR LATAM BROKERS</div>
+        <h2 class="section-title">The LinkedIn of Latin American Real Estate</h2>
+        <p class="section-sub">Connect with verified brokers across 6 countries, list properties on the first pan-LATAM MLS, and close cross-border deals with NucleoEscrow.</p>
+        <div class="country-flags">
+          <div class="country-chip">🇲🇽 México</div>
+          <div class="country-chip">🇺🇸 USA</div>
+          <div class="country-chip">🇨🇴 Colombia</div>
+          <div class="country-chip">🇻🇪 Venezuela</div>
+          <div class="country-chip">🇧🇷 Brasil</div>
+          <div class="country-chip">🇵🇦 Panamá</div>
+        </div>
+        <div style="margin-top:2rem">
+          <button class="btn-primary">Join Broker Network →</button>
+        </div>
+      </div>
+      <div>
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div class="tier-name">🥉 BRONZE</div>
+            <div class="tier-price">Free</div>
+            <div class="tier-desc">Local license · 1 country</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-name">🥈 SILVER</div>
+            <div class="tier-price">$49/mo</div>
+            <div class="tier-desc">CIPS certified · 3 countries</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-name">🥇 GOLD</div>
+            <div class="tier-price">$149/mo</div>
+            <div class="tier-desc">CIPS + NAR · Unlimited</div>
+          </div>
+          <div class="tier-card" style="border-color:var(--gold)">
+            <div class="tier-name">💎 PLATINUM</div>
+            <div class="tier-price">$299/mo</div>
+            <div class="tier-desc">CIPS + NAR + 5yr · Global</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label">// GET EARLY ACCESS</div>
+    <h2>The government pays.<br><em>You find the deal.</em></h2>
+    <p>Join investors and brokers already using NucleoBrokers S8 to find government-guaranteed cash flow opportunities.</p>
+    <div class="cta-form">
+      <input class="cta-input" type="email" placeholder="your@email.com">
+      <button class="cta-btn">Request Access →</button>
+    </div>
+    <p class="cta-legal">Fair Housing Act compliant · No demographic scoring · HUD data verified daily</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" fill="white"/></svg></div>
+          <span class="logo-text">NucleoBrokers</span>
+        </div>
+        <p>The real estate intelligence platform connecting LATAM brokers and Section 8 investors with government-verified opportunities.</p>
+      </div>
+      <div class="footer-col">
+        <h4>S8 Scout</h4>
+        <ul>
+          <li><a href="#">Live Opportunities</a></li>
+          <li><a href="#">Land Finder</a></li>
+          <li><a href="#">Demand Gap Map</a></li>
+          <li><a href="#">ROI Calculator</a></li>
+          <li><a href="#">HUD Data</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">LATAM Brokers</a></li>
+          <li><a href="#">MLS Listings</a></li>
+          <li><a href="#">NucleoEscrow</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">API Access</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">NAR NXT 2026</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NucleoBrokers · ZumaHoldingsGroup · All rights reserved</p>
+      <div class="footer-legal-badges">
+        <span class="legal-badge">Fair Housing Act</span>
+        <span class="legal-badge">HUD Verified</span>
+        <span class="legal-badge">AWS · Route 53</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
